@@ -40,11 +40,11 @@ Sphere:
 float sphere(in vec3 pos, in float r, in vec3 ro, in vec3 rd)
 {
     ro -= pos;
-    float b = 2.0*dot(ro, rd);
+    float b = dot(ro, rd);
     float c = dot(ro, ro) - r*r;
-    float h = b*b - 4.0*c;
+    float h = b*b - c;
     if (h<0.0) return -1.0;
-    float t = (-b - sqrt(h))/2.0;
+    float t = -b - sqrt(h);
     return t;
 }
 ```
