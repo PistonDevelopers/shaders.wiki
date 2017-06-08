@@ -52,8 +52,8 @@ float sphere(in vec3 pos, in float r, in vec3 ro, in vec3 rd)
 Horizontal plane:
 
 ```
-float horizontal_plane(in vec3 pos, in vec3 ro, in vec3 rd)
+float horizontal_plane(in float height, in vec3 ro, in vec3 rd)
 {
-	return -(ro.y - pos.y)/rd.y;   
+	return -(ro.y - height)/rd.y;   
 }
 ```
