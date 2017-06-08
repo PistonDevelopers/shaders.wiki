@@ -58,6 +58,16 @@ float horizontal_plane(in float height, in vec3 ro, in vec3 rd)
 }
 ```
 
+Order intersection results:
+
+```
+void order(in float oid, in float ot, in vec3 onor,
+           in float ignore_id, inout float id, inout float t, inout vec3 nor)
+{
+    if(ignore_id != oid && ot > 0.0 && ot < t) {t = ot; nor = onor; id = oid;}
+}
+```
+
 Random number from 2D coordinates:
 
 ```
