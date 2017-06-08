@@ -33,3 +33,18 @@ float b2f(bool a)
     if(a) {return 1.0;} else {return 0.0;}
 }
 ```
+
+Sphere:
+
+```
+float sphere(in vec3 pos, in float r, in vec3 ro, in vec3 rd)
+{
+    ro -= pos;
+    float b = 2.0*dot(ro, rd);
+    float c = dot(ro, ro) - r*r;
+    float h = b*b - 4.0*c;
+    if (h<0.0) return -1.0;
+    float t = (-b - sqrt(h))/2.0;
+    return t;
+}
+```
