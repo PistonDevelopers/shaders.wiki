@@ -57,3 +57,21 @@ float horizontal_plane(in float height, in vec3 ro, in vec3 rd)
 	return -(ro.y - height)/rd.y;   
 }
 ```
+
+Random number from 2D coordinates:
+
+```
+float rand(vec2 co)
+{
+  	return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+}
+```
+
+Random direction from 2D coordinates:
+
+```
+vec3 rand_dir(vec2 p)
+{
+    return normalize(vec3(rand(p)-0.5, rand(p + vec2(1.0))-0.5, rand(p + vec2(2.0))-0.5));
+}
+```
