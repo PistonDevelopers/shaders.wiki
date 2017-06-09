@@ -37,14 +37,14 @@ float b2f(bool a)
 Sphere:
 
 ```
-float sphere(in vec3 pos, in float r, in vec3 ro, in vec3 rd)
+float sphere(in vec3 pos, in float r, in vec3 ro, in vec3 rd, out vec3 nor)
 {
     ro -= pos;
     float b = dot(ro, rd);
-    float c = dot(ro, ro) - r*r;
-    float h = b*b - c;
+    float h = b*b - dot(ro, ro) + r*r;
     if (h<0.0) return -1.0;
     float t = -b - sqrt(h);
+    nor = (ro + rd * t)/r;
     return t;
 }
 ```
@@ -52,9 +52,10 @@ float sphere(in vec3 pos, in float r, in vec3 ro, in vec3 rd)
 Horizontal plane:
 
 ```
-float horizontal_plane(in float height, in vec3 ro, in vec3 rd)
+float horizontal_plane(in float height, in vec3 ro, in vec3 rd, out vec3 nor)
 {
-	return -(ro.y - height)/rd.y;   
+    nor = vec3(0.0, 1.0, 0.0);
+    return -(ro.y - height)/rd.y;   
 }
 ```
 
