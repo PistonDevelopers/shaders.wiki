@@ -152,7 +152,7 @@ Setup rays for ray tracing:
 vec2 uv = fragCoord.xy / iResolution.xy;
 uv.y *= iResolution.y / iResolution.x;
     
-// we generate a ray with origin ro and direction rd.
+// Generate a ray with origin ro and direction rd.
 vec3 ro = vec3( 0.0, 1.0, 4.0 );
 vec3 rd = normalize( vec3( -1.0+2.0*uv, -1.0 ) );
 ```
