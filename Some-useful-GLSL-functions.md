@@ -59,6 +59,83 @@ float horizontal_plane(in float height, in vec3 ro, in vec3 rd, out vec3 nor)
 }
 ```
 
+Cube:
+
+```
+float cube(in vec3 a, in vec3 b, in vec3 ro, in vec3 rd, out vec3 nor)
+{
+    float min_t = -1.0;
+    float t;
+    t = -(ro.y - b.y)/rd.y;
+    {
+        vec3 pos = ro + rd * t;
+        vec2 ins = step(b.xz, pos.xz) - step(a.xz, pos.xz);
+        if(ins.x * ins.y > 0.0)
+        {
+            nor = vec3(0.0, 1.0, 0.0);
+            min_t = t;
+        }
+    }
+    t = -(ro.y - a.y)/rd.y;
+    if(min_t == -1.0 || t < min_t)
+    {
+        vec3 pos = ro + rd * t;
+        vec2 ins = step(b.xz, pos.xz) - step(a.xz, pos.xz);
+        if(ins.x * ins.y > 0.0)
+        {
+            nor = vec3(0.0, -1.0, 0.0);
+            min_t = t;
+        }
+    }
+    t = -(ro.x - b.x)/rd.x;
+    if(min_t == -1.0 || t < min_t)
+    {
+        vec3 pos = ro + rd * t;
+        vec2 ins = step(b.yz, pos.yz) - step(a.yz, pos.yz);
+        if(ins.x * ins.y > 0.0)
+        {
+            nor = vec3(1.0, 0.0, 0.0);
+            min_t = t;
+        }
+    }
+    t = -(ro.x - a.x)/rd.x;
+    if(min_t == -1.0 || t < min_t)
+    {
+        vec3 pos = ro + rd * t;
+        vec2 ins = step(b.yz, pos.yz) - step(a.yz, pos.yz);
+        if(ins.x * ins.y > 0.0)
+        {
+            nor = vec3(-1.0, 0.0, 0.0);
+            min_t = t;
+        }
+    }
+    t = -(ro.z - b.z)/rd.z;
+    if(min_t == -1.0 || t < min_t)
+    {
+        vec3 pos = ro + rd * t;
+        vec2 ins = step(b.xy, pos.xy) - step(a.xy, pos.xy);
+        if(ins.x * ins.y > 0.0)
+        {
+            nor = vec3(0.0, 0.0, -1.0);
+            min_t = t;
+        }
+    }
+    t = -(ro.z - a.z)/rd.z;
+    if(min_t == -1.0 || t < min_t)
+    {
+        vec3 pos = ro + rd * t;
+        vec2 ins = step(b.xy, pos.xy) - step(a.xy, pos.xy);
+        if(ins.x * ins.y > 0.0)
+        {
+            nor = vec3(0.0, 0.0, 1.0);
+            min_t = t;
+        }
+    }
+
+    return min_t;
+}
+```
+
 Order intersection results:
 
 ```
