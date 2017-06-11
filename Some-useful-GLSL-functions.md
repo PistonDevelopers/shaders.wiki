@@ -139,8 +139,8 @@ float cube(in vec3 a, in vec3 b, in vec3 ro, in vec3 rd, out vec3 nor)
 Order intersection results:
 
 ```
-void order(in float oid, in float ot, in vec3 onor,
-           in float ignore_id, inout float id, inout float t, inout vec3 nor)
+void order(in int oid, in float ot, in vec3 onor,
+           in int ignore_id, inout int id, inout float t, inout vec3 nor)
 {
     if(ignore_id != oid && ot > 0.0 && ot < t) {t = ot; nor = onor; id = oid;}
 }
